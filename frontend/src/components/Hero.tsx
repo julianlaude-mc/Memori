@@ -2,6 +2,7 @@ import { ArrowRight, Atom, BarChart3, Cloud, Globe2, GraduationCap, Landmark, Sh
 import type { LucideIcon } from "lucide-react";
 import backgroundVideo from "../background.mp4";
 import { heroTrust, organizationLogos } from "../data/landing";
+import { GetStartedButton } from "./ui/get-started-button";
 
 const proofIcons: LucideIcon[] = [ShieldCheck, Cloud, BarChart3, UserRound];
 const organizationIcons: LucideIcon[] = [Landmark, Atom, GraduationCap, Atom, TreePine, Globe2];
@@ -26,10 +27,7 @@ export function Hero() {
             We build intelligent, unified systems that help organizations manage, connect, and evolve with purpose.
           </p>
           <div className="hero-actions" aria-label="Primary actions">
-            <a className="button button-primary" href="#demo">
-              Request a Demo
-              <ArrowRight size={19} />
-            </a>
+            <GetStartedButton href="#demo" />
             <a className="button button-secondary" href="#solutions">
               Explore Solutions
               <ArrowRight size={19} />

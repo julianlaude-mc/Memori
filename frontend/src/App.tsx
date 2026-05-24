@@ -3,11 +3,12 @@ import { CtaSection, FeaturesSection, Footer, MeaningSection, ResourcesSection, 
 import { Hero } from "./components/Hero";
 import { Navbar } from "./components/Navbar";
 import { Chatbot } from "./components/Chatbot";
+import { DottedSurface } from "./components/ui/dotted-surface";
 import logoImage from "./logo.svg";
 
 export function App() {
   useEffect(() => {
-    const revealItems = document.querySelectorAll(".reveal");
+    const revealItems = document.querySelectorAll(".reveal, .stagger-group, .section-transition, .footer-transition");
 
     if (!("IntersectionObserver" in window)) {
       revealItems.forEach((item) => item.classList.add("is-visible"));
@@ -23,7 +24,7 @@ export function App() {
           }
         });
       },
-      { threshold: 0.14 }
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
     );
 
     revealItems.forEach((item) => observer.observe(item));
@@ -46,11 +47,14 @@ export function App() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <MeaningSection />
-        <FeaturesSection />
-        <SolutionsSection />
-        <ResourcesSection />
-        <CtaSection />
+        <div className="post-hero-surface">
+          <DottedSurface />
+          <MeaningSection />
+          <FeaturesSection />
+          <SolutionsSection />
+          <ResourcesSection />
+          <CtaSection />
+        </div>
       </main>
       <Footer />
       <Chatbot />
