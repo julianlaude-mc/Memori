@@ -228,7 +228,6 @@ export function Footer() {
         <div>
           <h2>Contact</h2>
           <a href="mailto:hello@memori.systems">hello@memori.systems</a>
-          <a href="tel:+630000000000">+63 000 000 0000</a>
           <span>Manila, Philippines</span>
         </div>
         <div className="footer-action">
@@ -240,8 +239,8 @@ export function Footer() {
       </div>
       <div className="footer-bottom reveal">
         <span>&copy; {new Date().getFullYear()} Memori. All rights reserved.</span>
-        <span>Privacy Policy</span>
-        <span>Terms of Use</span>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Use</a>
       </div>
     </footer>
   );
