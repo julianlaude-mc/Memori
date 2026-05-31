@@ -30,9 +30,6 @@ export function App() {
     return () => observer.disconnect();
   }, []);
 
-
-
-
   return (
     <>
       <a className="skip-link" href="#main-content">
