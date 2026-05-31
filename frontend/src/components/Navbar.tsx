@@ -1,5 +1,5 @@
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navItems } from "../data/landing";
 import { Brand } from "./Brand";
 
@@ -40,14 +40,46 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  const navPanelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
+    if (!isOpen) return;
+
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+
+      if (event.key === "Tab" && navPanelRef.current) {
+        const focusable = navPanelRef.current.querySelectorAll<HTMLElement>(
+          'a, button, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   return (
     <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
@@ -55,6 +87,7 @@ export function Navbar() {
         <Brand />
 
         <button
+          ref={toggleRef}
           className="menu-toggle"
           type="button"
           aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -65,7 +98,7 @@ export function Navbar() {
           {isOpen ? <X size={22} /> : <Menu size={23} />}
         </button>
 
-        <div className={`nav-panel ${isOpen ? "is-open" : ""}`} id="primary-links">
+        <div ref={navPanelRef} className={`nav-panel ${isOpen ? "is-open" : ""}`} id="primary-links">
           {navItems.map((item) => (
             <a className={activeHref === item.href ? "is-active" : ""} href={item.href} key={item.href} onClick={() => setIsOpen(false)}>
               <span>{item.label}</span>
