@@ -4,7 +4,6 @@ import { Hero } from "./components/Hero";
 import { Navbar } from "./components/Navbar";
 import { Chatbot } from "./components/Chatbot";
 import { DottedSurface } from "./components/ui/dotted-surface";
-import logoImage from "./logo.svg";
 
 export function App() {
   useEffect(() => {
@@ -31,13 +30,8 @@ export function App() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]') ?? document.createElement("link");
-    icon.rel = "icon";
-    icon.type = "image/svg+xml";
-    icon.href = logoImage;
-    if (!icon.parentNode) document.head.append(icon);
-  }, []);
+
+
 
   return (
     <>
