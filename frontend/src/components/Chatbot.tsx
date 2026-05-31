@@ -1,5 +1,5 @@
 import { ArrowUp, MessageCircle, Sparkles, X } from "lucide-react";
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 
 type ChatMessage = {
   id: number;
@@ -44,7 +44,12 @@ export function Chatbot() {
   const [value, setValue] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const idRef = useRef(2);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const canSend = value.trim().length > 0;
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   const send = (content: string) => {
     const text = content.trim();
@@ -82,12 +87,13 @@ export function Chatbot() {
             </button>
           </header>
 
-          <div className="chat-messages" aria-live="polite">
+          <div className="chat-messages" role="log" aria-live="polite">
             {messages.map((message) => (
               <p className={`chat-message ${message.author}`} key={message.id}>
                 {message.text}
               </p>
             ))}
+            <div ref={messagesEndRef} />
           </div>
 
           <div className="chat-prompts" aria-label="Suggested questions">
