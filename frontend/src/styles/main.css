@@ -76,6 +76,14 @@ button {
   transform: translateY(0);
 }
 
+/* Gradient text utility */
+.gradient-text {
+  color: transparent;
+  background: linear-gradient(90deg, #dbeaff 0%, #71afff 50%, #2f80ed 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
 main,
 section,
 footer {
