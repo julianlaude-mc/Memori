@@ -38,7 +38,7 @@ export const navItems: NavItem[] = [
   { label: "Solutions", href: "#solutions" },
   { label: "Features", href: "#features" },
   { label: "Resources", href: "#resources" },
-  { label: "Contact", href: "#contact" }
+  { label: "Find Us", href: "#contact" }
 ];
 
 export const heroTrust = [
