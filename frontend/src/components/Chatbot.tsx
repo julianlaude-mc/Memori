@@ -1,5 +1,5 @@
 import { ArrowUp, MessageCircle, Sparkles, X } from "lucide-react";
-import { type FormEvent, useMemo, useRef, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 
 type ChatMessage = {
   id: number;
@@ -44,7 +44,7 @@ export function Chatbot() {
   const [value, setValue] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const idRef = useRef(2);
-  const canSend = useMemo(() => value.trim().length > 0, [value]);
+  const canSend = value.trim().length > 0;
 
   const send = (content: string) => {
     const text = content.trim();
