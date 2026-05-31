@@ -1843,7 +1843,7 @@ input:focus-visible {
 
 @media (max-width: 1220px) {
   .hero-shell {
-    grid-template-columns: minmax(420px, 0.7fr) 1fr;
+    grid-template-columns: minmax(0, 0.7fr) 1fr;
     grid-template-areas:
       "copy ."
       "proof proof"
@@ -2573,12 +2573,21 @@ input:focus-visible {
     padding-inline: 9px;
   }
 
+  .platform-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-sidebar {
+    display: none;
+  }
+
   .footer {
     padding-inline: 16px;
   }
 
   .footer-grid {
-    gap: 28px 14px;
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .footer a {
