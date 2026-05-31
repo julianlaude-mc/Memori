@@ -185,7 +185,7 @@ export function ResourcesSection() {
                 </div>
                 <div className="preview-bars">
                   {previewBars.map((height, index) => (
-                    <span key={height + index} style={{ height: `${height}%` }} />
+                    <span key={`bar-${index}`} style={{ height: `${height}%` }} />
                   ))}
                 </div>
               </div>
