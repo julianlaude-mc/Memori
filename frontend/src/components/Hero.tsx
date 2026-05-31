@@ -1,6 +1,5 @@
 import { ArrowRight, Atom, BarChart3, Cloud, Globe2, GraduationCap, Landmark, ShieldCheck, TreePine, UserRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import backgroundVideo from "../background.mp4";
 import { heroTrust, organizationLogos } from "../data/landing";
 import { GetStartedButton } from "./ui/get-started-button";
 
@@ -11,7 +10,7 @@ export function Hero() {
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
       <video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-        <source src={backgroundVideo} type="video/mp4" />
+        <source src="/assets/video/background.mp4" type="video/mp4" />
       </video>
       <div className="hero-fallback" aria-hidden="true" />
       <div className="hero-overlay" aria-hidden="true" />
