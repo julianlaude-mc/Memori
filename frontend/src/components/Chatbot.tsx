@@ -21,7 +21,7 @@ function replyFor(message: string) {
   const query = message.toLowerCase();
 
   if (query.includes("demo") || query.includes("contact") || query.includes("talk")) {
-    return "I can help arrange a demonstration. Select Request a Demo on the page or email hello@memori.systems to begin.";
+    return "I can help arrange a demonstration. Select Request a Demo on the page or reach out via the contact details in the footer.";
   }
 
   if (query.includes("government") || query.includes("education") || query.includes("health") || query.includes("enterprise")) {
